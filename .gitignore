@@ -1,0 +1,9 @@
+node_modules
+.next
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+e2e/.results
+e2e/.report
+e2e/.auth
+.design-shots.mjs

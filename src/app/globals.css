@@ -1,0 +1,330 @@
+@import "tailwindcss";
+
+/* ───────────── Shagun design tokens ─────────────
+   Two registers:
+   1. The family's tools (guest list, replies, rooms, shagun): calm paper, ink, one kumkum accent. Fast to scan
+      on a phone in a busy house the week before the wedding.
+   2. The invitation guests open: an Indian wedding card, rich on purpose. Gold foil, marigolds, the toran,
+      a diya; four themes set through --inv-* variables (see [data-theme] below). */
+@theme {
+  --font-sans: var(--sf-body), ui-sans-serif, system-ui, sans-serif; /* Hind: Latin + Devanagari */
+  --font-display: var(--sf-display), var(--sf-body), serif; /* Yatra One: hand-painted card lettering */
+  --font-serif: var(--sf-serif), Georgia, serif; /* Tiro Devanagari Hindi: blessings, shlokas */
+
+  --color-paper: #fbf7f0;
+  --color-card: #ffffff;
+  --color-sunk: #f4ede1;
+  --color-line: #eadfcf;
+  --color-line-strong: #d9c9b0;
+  --color-ink: #1f1a17;
+  --color-ink-2: #514841; /* 8:1 on white */
+  --color-ink-3: #6f665d; /* 5.4:1 on white */
+
+  --color-kumkum: #b0175f; /* brand: logo, the one accent per screen, active marks */
+  --color-kumkum-deep: #8a1049;
+  --color-kumkum-soft: #fbe7ef;
+  --color-gold: #c9a227; /* decoration / large text only */
+  --color-gold-ink: #7f5d0c; /* gold as small text: 5.9:1 */
+  --color-gold-soft: #fbf1d6;
+  --color-marigold: #f29f05;
+  --color-mehendi: #4e6b2f;
+
+  --color-yes: #1e7a4c;
+  --color-yes-soft: #e6f4ec;
+  --color-maybe: #8a5a06;
+  --color-maybe-soft: #fdf1d8;
+  --color-no: #b3261e;
+  --color-no-soft: #fbe9e7;
+  --color-info: #1f5fae;
+  --color-info-soft: #e8f0fb;
+
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --shadow-pop: 0 1px 2px rgb(31 26 23 / 0.06), 0 14px 34px -10px rgb(31 26 23 / 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --breakpoint-xs: 22.5rem;
+}
+
+:root {
+  color-scheme: light;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+html,
+body {
+  overflow-x: clip;
+}
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+::selection {
+  background: var(--color-kumkum-soft);
+  color: var(--color-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--color-kumkum);
+  outline-offset: 2px;
+}
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 3px rgb(176 23 95 / 0.18);
+}
+input,
+select,
+textarea {
+  font-size: max(16px, 1em);
+}
+button:not(:disabled),
+[role="button"],
+summary,
+label[for] {
+  cursor: pointer;
+}
+button,
+a,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* ───────────── host-app classes ───────────── */
+@utility panel {
+  @apply rounded-lg border border-line bg-card;
+}
+@utility btn {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-ink px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#3a332e] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-kumkum {
+  /* the one brand-coloured action per screen */
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-kumkum px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-kumkum-deep disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-ghost {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-line-strong bg-card px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-sunk disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-quiet {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-sunk disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-whatsapp {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-[#25d366] px-4 text-sm font-semibold text-[#0b2e17] transition-colors duration-150 hover:bg-[#1fbe5b] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility field {
+  @apply block min-h-11 w-full rounded-md border border-line-strong bg-card px-3 py-2 text-ink placeholder:text-ink-3;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-ink;
+}
+@utility hint {
+  @apply mt-1 text-xs text-ink-3;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold uppercase tracking-[0.14em] text-ink-3;
+}
+@utility num {
+  font-variant-numeric: tabular-nums;
+}
+@utility page-title {
+  @apply font-display text-[1.9rem] leading-tight text-ink sm:text-[2.2rem];
+}
+@utility section-title {
+  @apply text-base font-semibold tracking-tight text-ink sm:text-lg;
+}
+@utility badge {
+  @apply inline-flex items-center gap-1 whitespace-nowrap rounded-sm bg-sunk px-1.5 py-0.5 text-xs font-medium text-ink-2;
+}
+@utility segmented {
+  @apply inline-flex max-w-full gap-0.5 overflow-x-auto rounded-md bg-sunk p-0.5;
+  scrollbar-width: none;
+}
+@utility seg {
+  @apply inline-flex min-h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-[5px] px-3 text-sm font-medium text-ink-2 transition-colors hover:text-ink aria-selected:bg-card aria-selected:text-ink aria-selected:shadow-[0_1px_2px_rgb(31_26_23/0.08)] aria-pressed:bg-card aria-pressed:text-ink aria-pressed:shadow-[0_1px_2px_rgb(31_26_23/0.08)];
+}
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-sunk);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.7), transparent);
+  animation: shimmer 1.4s infinite;
+}
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* ───────────── the invitation's four themes ───────────── */
+[data-theme] {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+}
+[data-theme="genda"] {
+  /* marigold on ivory */
+  --inv-bg: #fdf3e4;
+  --inv-card: #fff8ee;
+  --inv-ink: #4a0f1c;
+  --inv-ink-2: #6b2a30;
+  --inv-accent: #b0175f;
+  --inv-gold: #c9a227;
+  --inv-medallion: #fff3dd;
+  --inv-soft: #f6e3c4;
+  --inv-on-accent: #ffffff;
+}
+[data-theme="rani"] {
+  /* rani pink and gold */
+  --inv-bg: #6e0d36;
+  --inv-card: #fff4f7;
+  --inv-ink: #fff4e2;
+  --inv-ink-2: #f6cfdc;
+  --inv-accent: #f6d77e;
+  --inv-gold: #f0c75a;
+  --inv-medallion: #fff4e2;
+  --inv-soft: #8a1446;
+  --inv-on-accent: #4a0f1c;
+}
+[data-theme="neel"] {
+  /* indigo night and gold */
+  --inv-bg: #141d4a;
+  --inv-card: #fbf3e2;
+  --inv-ink: #fbf3e2;
+  --inv-ink-2: #c9cdea;
+  --inv-accent: #f2c14e;
+  --inv-gold: #e8bd5a;
+  --inv-medallion: #fbf3e2;
+  --inv-soft: #1f2a63;
+  --inv-on-accent: #141d4a;
+}
+[data-theme="mehendi"] {
+  /* henna green and haldi */
+  --inv-bg: #2c4320;
+  --inv-card: #fbf6e6;
+  --inv-ink: #fbf6e6;
+  --inv-ink-2: #d9e2c2;
+  --inv-accent: #f5c518;
+  --inv-gold: #e9c24a;
+  --inv-medallion: #fbf6e6;
+  --inv-soft: #375429;
+  --inv-on-accent: #2c4320;
+}
+
+/* ───────────── motion ───────────── */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.sway {
+  animation: sway var(--sway-d, 5s) ease-in-out infinite;
+  animation-delay: var(--sway-delay, 0s);
+  transform-box: view-box;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(0.94, 1.08);
+  }
+  60% {
+    transform: scale(1.04, 0.95);
+  }
+}
+.flicker {
+  animation: flicker 1.6s ease-in-out infinite;
+  transform-box: view-box;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+.twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+.grow-x {
+  transform-origin: left center;
+  animation: grow-x 0.8s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .flicker,
+  .twinkle,
+  .rise,
+  .grow-x {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
