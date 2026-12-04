@@ -10,3 +10,10 @@
 [[plugins]]
   package = "@netlify/plugin-nextjs"
 
+
+# One address for search engines and shared links: the netlify.app name forwards to the custom domain.
+[[redirects]]
+  from = "https://shagun-invites.netlify.app/*"
+  to = "https://shagun.anmolbisht.com/:splat"
+  status = 301
+  force = true
