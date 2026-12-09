@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { ToastProvider } from "@/components/Toast";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
+import Script from "next/script";
 
 // Yatra One: lettering in the spirit of hand-painted Indian wedding cards (Latin + Devanagari)
 const display = Yatra_One({ variable: "--sf-display", subsets: ["latin", "devanagari"], weight: "400", display: "swap" });
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           </ToastProvider>
         </AuthProvider>
+        <Script src="https://ginti.anmolbisht.workers.dev/g.js" strategy="afterInteractive" />
       </body>
     </html>
   );
